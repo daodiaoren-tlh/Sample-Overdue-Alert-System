@@ -1,0 +1,60 @@
+# Django及核心依赖
+Django>=4.2.0,<5.0.0
+djangorestframework>=3.14.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+
+# 认证相关
+PyJWT>=2.8.0
+django-cors-headers>=4.3.0
+
+# 任务调度
+APScheduler>=3.10.4
+
+# 数据处理和导出
+pandas>=2.1.0
+openpyxl>=3.1.2
+reportlab>=4.0.0
+
+# 短信服务集成
+aliyun-python-sdk-core-v3>=2.13.36
+aliyun-python-sdk-dysmsapi>=2.1.0
+
+# 微信集成
+wechatpy>=1.8.18
+
+# 工具库
+requests>=2.31.0
+python-dateutil>=2.8.2
+
+# 调试和测试
+ipython>=8.15.0
+pytest>=7.4.0
+pytest-django>=4.7.0
+
+# 安全相关
+pyyaml>=6.0.1
+# 部署依赖
+gunicorn==21.2.0
+gevent==23.9.1
+psutil==5.9.7
+# Redis缓存
+django-redis==5.4.0
+redis==5.0.1
+# Celery任务队列
+celery==5.3.4
+django-celery-beat==2.5.0
+django-celery-results==2.5.1
+# 日志增强
+python-json-logger==2.0.7
+# 性能优化
+python-lz4==4.3.2
+# 测试工具
+pytest==7.4.3
+pytest-django==4.7.0
+coverage==7.3.2
+# 代码质量
+tox==4.11.4
+flake8==6.1.0
+black==23.11.0
+isort==5.12.0

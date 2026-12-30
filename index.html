@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检验科标本超时未检预警软件 - 功能演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        // 配置Tailwind自定义颜色和字体
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af', // 深蓝
+                        secondary: '#3b82f6', // 中蓝
+                        accent: '#2563eb', // 亮蓝
+                        success: '#10b981', // 成功绿
+                        warning: '#f59e0b', // 警告黄
+                        danger: '#ef4444', // 危险红
+                        neutral: '#1f2937', // 深灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .hover-lift {
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .animate-pulse-slow {
+                animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white shadow-md z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fa fa-flask text-primary text-2xl mr-3"></i>
+                    <span class="text-xl font-semibold text-neutral">标本超时未检预警系统</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#overview" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">系统概述</a>
+                    <a href="#features" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">功能特性</a>
+                    <a href="#demo" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">交互式演示</a>
+                    <a href="#tech-stack" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">技术栈</a>
+                    <a href="#installation" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">部署指南</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#overview" class="block text-gray-600 hover:text-primary px-3 py-2 rounded-md text-base font-medium">系统概述</a>
+            <a href="#features" class="block text-gray-600 hover:text-primary px-3 py-2 rounded-md text-base font-medium">功能特性</a>
+            <a href="#demo" class="block text-gray-600 hover:text-primary px-3 py-2 rounded-md text-base font-medium">交互式演示</a>
+            <a href="#tech-stack" class="block text-gray-600 hover:text-primary px-3 py-2 rounded-md text-base font-medium">技术栈</a>
+            <a href="#installation" class="block text-gray-600 hover:text-primary px-3 py-2 rounded-md text-base font-medium">部署指南</a>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 bg-gradient-to-br from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 leading-tight">
+                    检验科标本超时未检预警软件
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] opacity-90 mb-8 text-balance">
+                    智能化标本管理与预警系统，提升检验效率，保障患者安全
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#demo" class="bg-white text-primary font-medium px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors shadow-lg">
+                        <i class="fa fa-play-circle mr-2"></i>立即体验演示
+                    </a>
+                    <a href="#features" class="bg-transparent border-2 border-white text-white font-medium px-6 py-3 rounded-lg hover:bg-white/10 transition-colors">
+                        <i class="fa fa-list-alt mr-2"></i>了解功能特性
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 系统概述 -->
+    <section id="overview" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold text-neutral mb-4">系统概述</h2>
+                <p class="text-gray-600">
+                    标本超时未检预警软件是专为医疗机构检验科设计的智能管理系统，通过实时监控标本状态，
+                    自动识别超时未检标本，并通过多种渠道发送预警信息，确保检验流程高效有序，
+                    减少医疗风险，提升患者满意度。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg card-shadow hover-lift">
+                    <div class="text-primary text-3xl mb-4"><i class="fa fa-clock-o"></i></div>
+                    <h3 class="text-xl font-semibold text-neutral mb-3">实时监控</h3>
+                    <p class="text-gray-600">
+                        24小时不间断监控所有标本状态，实时计算检验时限，确保标本在规定时间内完成检验。
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg card-shadow hover-lift">
+                    <div class="text-warning text-3xl mb-4"><i class="fa fa-bell"></i></div>
+                    <h3 class="text-xl font-semibold text-neutral mb-3">智能预警</h3>
+                    <p class="text-gray-600">
+                        基于规则引擎自动识别超时风险，通过多渠道（弹窗、短信、邮件）发送预警信息，支持多级预警。
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg card-shadow hover-lift">
+                    <div class="text-success text-3xl mb-4"><i class="fa fa-line-chart"></i></div>
+                    <h3 class="text-xl font-semibold text-neutral mb-3">数据分析</h3>
+                    <p class="text-gray-600">
+                        提供丰富的统计报表和可视化图表，帮助管理层分析检验效率，优化工作流程，提升管理水平。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold text-neutral mb-4">核心功能</h2>
+                <p class="text-gray-600">
+                    系统提供全面的标本管理和预警功能，满足检验科日常工作的各种需求
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-flask"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">标本信息管理</h3>
+                        <p class="text-gray-600">
+                            支持标本信息的录入、查询、修改和删除，可批量导入标本数据，
+                            包含患者基本信息、标本类型、采集时间、检验项目等详细信息。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-cogs"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">预警规则配置</h3>
+                        <p class="text-gray-600">
+                            灵活设置各类标本的检验时限和预警规则，支持基于标本类型、检验项目、
+                            紧急程度等多维度的差异化预警配置，满足不同检验场景需求。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-bell"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">自动预警生成</h3>
+                        <p class="text-gray-600">
+                            系统根据设定的规则自动监控标本状态，当标本即将超时或已经超时时，
+                            自动生成预警信息，并通过多种渠道及时通知相关人员处理。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">用户权限管理</h3>
+                        <p class="text-gray-600">
+                            完善的用户角色和权限控制体系，支持管理员、检验技师、护士等多角色管理，
+                            确保系统操作安全，数据访问权限明确。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-area-chart"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">统计分析报表</h3>
+                        <p class="text-gray-600">
+                            提供丰富的统计报表，包括标本量统计、超时率分析、检验效率分析等，
+                            支持数据导出和自定义报表，帮助管理层做出决策。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <i class="fa fa-refresh"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-xl font-semibold text-neutral mb-2">任务流转跟踪</h3>
+                        <p class="text-gray-600">
+                            全程跟踪标本的检验流程，记录各环节的操作时间和操作人员，
+                            支持标本状态查询和历史记录追溯，提高工作透明度。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl card-shadow">
+                <h3 class="text-xl font-semibold text-neutral mb-4 text-center">系统功能架构图</h3>
+                <div class="relative h-80 bg-gray-50 rounded-lg overflow-hidden">
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 标题 -->
+                        <text x="400" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">标本超时未检预警软件 - 功能架构</text>
+                        
+                        <!-- 数据采集层 -->
+                        <rect x="50" y="80" width="200" height="60" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="150" y="115" font-size="16" text-anchor="middle" fill="#1e40af">数据采集层</text>
+                        <text x="150" y="135" font-size="12" text-anchor="middle" fill="#4b5563">标本录入/导入/接口集成</text>
+                        
+                        <!-- 核心业务层 -->
+                        <rect x="300" y="80" width="200" height="60" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="400" y="115" font-size="16" text-anchor="middle" fill="#1e40af">核心业务层</text>
+                        <text x="400" y="135" font-size="12" text-anchor="middle" fill="#4b5563">标本管理/规则引擎/预警生成</text>
+                        
+                        <!-- 服务支持层 -->
+                        <rect x="550" y="80" width="200" height="60" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="650" y="115" font-size="16" text-anchor="middle" fill="#1e40af">服务支持层</text>
+                        <text x="650" y="135" font-size="12" text-anchor="middle" fill="#4b5563">通知服务/用户管理/权限控制</text>
+                        
+                        <!-- 数据存储层 -->
+                        <rect x="225" y="200" width="350" height="60" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+                        <text x="400" y="235" font-size="16" text-anchor="middle" fill="#065f46">数据存储层</text>
+                        <text x="400" y="255" font-size="12" text-anchor="middle" fill="#4b5563">PostgreSQL数据库/Redis缓存</text>
+                        
+                        <!-- 展示层 -->
+                        <rect x="175" y="300" width="450" height="60" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="400" y="335" font-size="16" text-anchor="middle" fill="#92400e">展示层</text>
+                        <text x="400" y="355" font-size="12" text-anchor="middle" fill="#4b5563">Web界面/移动端/报表导出</text>
+                        
+                        <!-- 连接线 -->
+                        <line x1="150" y1="140" x2="150" y2="180" stroke="#9ca3af" stroke-width="2"/>
+                        <line x1="400" y1="140" x2="400" y2="180" stroke="#9ca3af" stroke-width="2"/>
+                        <line x1="650" y1="140" x2="650" y2="180" stroke="#9ca3af" stroke-width="2"/>
+                        <line x1="400" y1="260" x2="400" y2="280" stroke="#9ca3af" stroke-width="2"/>
+                        
+                        <!-- 水平连接线 -->
+                        <line x1="250" y1="110" x2="300" y2="110" stroke="#9ca3af" stroke-width="2"/>
+                        <line x1="500" y1="110" x2="550" y2="110" stroke="#9ca3af" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 交互式演示 -->
+    <section id="demo" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold text-neutral mb-4">交互式演示</h2>
+                <p class="text-gray-600">
+                    通过以下演示，您可以直观了解系统的主要功能和操作流程
+                </p>
+            </div>
+
+            <!-- 模拟登录界面 -->
+            <div class="max-w-md mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-12">
+                <div class="bg-primary p-6">
+                    <h3 class="text-xl font-semibold text-white text-center">系统登录</h3>
+                </div>
+                <div class="p-6">
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+                            <input type="text" id="username" name="username" value="demo_user" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary transition-colors" />
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                            <input type="password" id="password" name="password" value="demo123456" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary transition-colors" />
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white font-medium py-2 px-4 rounded-md hover:bg-primary/90 transition-colors">
+                            登录系统
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 演示主界面 -->
+            <div id="demo-dashboard" class="hidden">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <!-- 顶部导航 -->
+                    <div class="bg-gray-50 border-b border-gray-200 px-4 py-3">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <i class="fa fa-tachometer text-primary mr-2"></i>
+                                <h3 class="font-medium text-neutral">系统控制面板</h3>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-sm text-gray-600">欢迎您，<span id="current-user">demo_user</span></span>
+                                <button id="logout-btn" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-md text-sm font-medium transition-colors">
+                                    <i class="fa fa-sign-out mr-1"></i> 登出
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 内容区域 -->
+                    <div class="p-6">
+                        <!-- 数据概览卡片 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-blue-700 text-sm font-medium">今日标本总数</span>
+                                    <i class="fa fa-flask text-blue-500"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-blue-800">247</div>
+                                <div class="text-xs text-blue-600">较昨日 <span class="text-green-600">+12</span></div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-yellow-700 text-sm font-medium">待检验标本</span>
+                                    <i class="fa fa-clock-o text-yellow-500"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-yellow-800">32</div>
+                                <div class="text-xs text-yellow-600">较昨日 <span class="text-red-600">+5</span></div>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-red-700 text-sm font-medium">超时预警数</span>
+                                    <i class="fa fa-exclamation-triangle text-red-500"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-red-800">7</div>
+                                <div class="text-xs text-red-600">较昨日 <span class="text-green-600">-3</span></div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-green-700 text-sm font-medium">及时完成率</span>
+                                    <i class="fa fa-check-circle text-green-500"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-green-800">96.3%</div>
+                                <div class="text-xs text-green-600">较昨日 <span class="text-green-600">+1.2%</span></div>
+                            </div>
+                        </div>
+
+                        <!-- 图表区域 -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="text-sm font-medium text-gray-700 mb-3">标本类型分布</h4>
+                                <canvas id="specimenTypeChart" height="250"></canvas>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="text-sm font-medium text-gray-700 mb-3">每日标本量趋势</h4>
+                                <canvas id="dailyTrendChart" height="250"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 超时标本列表 -->
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="text-sm font-medium text-gray-700">当前超时标本</h4>
+                                <button class="text-xs bg-primary text-white px-3 py-1 rounded-full hover:bg-primary/90 transition-colors">
+                                    全部处理
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">标本ID</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">患者姓名</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">标本类型</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">采集时间</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">超时时间</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                                            <th class="px-3 py-2 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">SP20230615001</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">张三</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">血液</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">2023-06-15 08:30</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-red-600 font-medium">30分钟</td>
+                                            <td class="px-3 py-2 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                                    紧急
+                                                </span>
+                                            </td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-right text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-2">处理</button>
+                                                <button class="text-gray-500 hover:text-gray-700">详情</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">SP20230615002</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">李四</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">尿液</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">2023-06-15 09:15</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-orange-600 font-medium">15分钟</td>
+                                            <td class="px-3 py-2 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">
+                                                    警告
+                                                </span>
+                                            </td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-right text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-2">处理</button>
+                                                <button class="text-gray-500 hover:text-gray-700">详情</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">SP20230615003</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">王五</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">脑脊液</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">2023-06-15 10:00</td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-sm text-yellow-600 font-medium">5分钟</td>
+                                            <td class="px-3 py-2 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                    提醒
+                                                </span>
+                                            </td>
+                                            <td class="px-3 py-2 whitespace-nowrap text-right text-sm font-medium">
+                                                <button class="text-primary hover:text-primary/80 mr-2">处理</button>
+                                                <button class="text-gray-500 hover:text-gray-700">详情</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 功能演示区 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h4 class="text-sm font-medium text-gray-700 mb-3 flex items-center">
+                                    <i class="fa fa-plus-circle text-primary mr-2"></i>
+                                    添加新标本
+                                </h4>
+                                <button id="add-specimen-btn" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-2 px-4 rounded-md text-sm font-medium transition-colors">
+                                    <i class="fa fa-plus mr-1"></i> 录入标本信息
+                                </button>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h4 class="text-sm font-medium text-gray-700 mb-3 flex items-center">
+                                    <i class="fa fa-cog text-primary mr-2"></i>
+                                    预警规则设置
+                                </h4>
+                                <button id="config-rule-btn" class="w-full bg-green-50 hover:bg-green-100 text-green-700 py-2 px-4 rounded-md text-sm font-medium transition-colors">
+                                    <i class="fa fa-sliders mr-1"></i> 配置预警规则
+                                </button>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h4 class="text-sm font-medium text-gray-700 mb-3 flex items-center">
+                                    <i class="fa fa-bar-chart text-primary mr-2"></i>
+                                    统计分析报告
+                                </h4>
+                                <button id="generate-report-btn" class="w-full bg-purple-50 hover:bg-purple-100 text-purple-700 py-2 px-4 rounded-md text-sm font-medium transition-colors">
+                                    <i class="fa fa-file-text mr-1"></i> 查看统计报告
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section id="tech-stack" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold text-neutral mb-4">技术栈</h2>
+                <p class="text-gray-600">
+                    系统采用现代技术架构，确保性能稳定、扩展性强，提供良好的用户体验
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 后端技术 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="text-xl font-semibold text-neutral mb-4 flex items-center">
+                        <i class="fa fa-server text-primary mr-3"></i>
+                        后端技术
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Python 3.9+</strong> - 主要开发语言</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Django 4.x</strong> - Web框架</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Django REST Framework</strong> - API开发</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>PostgreSQL</strong> - 关系型数据库</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Redis</strong> - 缓存和消息队列</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Celery</strong> - 异步任务处理</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>uWSGI</strong> - 应用服务器</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 前端技术 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="text-xl font-semibold text-neutral mb-4 flex items-center">
+                        <i class="fa fa-desktop text-primary mr-3"></i>
+                        前端技术
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Vue 3</strong> - 前端框架</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Pinia 2.x</strong> - 状态管理</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Vue Router</strong> - 路由管理</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Axios</strong> - HTTP客户端</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Element Plus</strong> - UI组件库</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Chart.js</strong> - 数据可视化</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Nginx</strong> - Web服务器</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 部署与工具 -->
+                <div class="bg-white rounded-xl shadow-md p-6 hover-lift">
+                    <h3 class="text-xl font-semibold text-neutral mb-4 flex items-center">
+                        <i class="fa fa-cogs text-primary mr-3"></i>
+                        部署与工具
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Docker</strong> - 容器化部署</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Docker Compose</strong> - 服务编排</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Git</strong> - 版本控制</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>GitHub Actions</strong> - CI/CD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Pytest</strong> - 单元测试</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>ESLint/Flake8</strong> - 代码质量</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                            <span class="text-gray-700"><strong>Redis Commander</strong> - 缓存管理</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 部署指南 -->
+    <section id="installation" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-bold text-neutral mb-4">部署指南</h2>
+                <p class="text-gray-600">
+                    系统采用Docker容器化部署，简化安装流程，确保环境一致性
+                </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden mb-12">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-neutral mb-6">系统要求</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3">硬件要求</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    处理器：4核或以上
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    内存：8GB或以上
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    硬盘：50GB可用空间
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    网络：稳定的网络连接
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3">软件要求</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    Docker 20.10+（必需）
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    Docker Compose 2.0+（必需）
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    操作系统：Windows/Linux/macOS
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-success mr-2"></i>
+                                    浏览器：Chrome 90+、Firefox 88+等现代浏览器
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden mb-8">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-neutral mb-4">快速部署步骤</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center mr-3">1</span>
+                                环境准备
+                            </h4>
+                            <div class="bg-black text-gray-300 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                                # 安装Docker和Docker Compose<br>
+                                # Windows系统下载：https://www.docker.com/products/docker-desktop<br>
+                                # 验证安装<br>
+                                docker --version<br>
+                                docker-compose --version
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center mr-3">2</span>
+                                获取代码
+                            </h4>
+                            <div class="bg-black text-gray-300 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                                # 克隆代码库<br>
+                                git clone https://your-repo-url/sample-alert-system.git<br>
+                                cd sample-alert-system
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center mr-3">3</span>
+                                配置环境变量
+                            </h4>
+                            <div class="bg-black text-gray-300 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                                # 复制环境变量模板并根据实际情况修改<br>
+                                cp .env.example .env<br>
+                                # 编辑.env文件，设置数据库连接等信息
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center mr-3">4</span>
+                                启动服务
+                            </h4>
+                            <div class="bg-black text-gray-300 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                                # 使用构建脚本启动系统<br>
+                                ./build.sh<br>
+                                # Windows PowerShell中使用<br>
+                                bash build.sh
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-medium text-neutral mb-3 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center mr-3">5</span>
+                                访问系统
+                            </h4>
+                            <div class="bg-black text-gray-300 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                                # 服务启动成功后，通过以下地址访问<br>
+                                # 前端界面：http://localhost<br>
+                                # API接口：http://localhost:8000/api<br>
+                                # 默认管理员账号：admin / admin123
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-xl p-6 border border-blue-100">
+                <div class="flex items-start">
+                    <i class="fa fa-info-circle text-blue-500 text-xl mt-1 mr-4"></i>
+                    <div>
+                        <h4 class="text-lg font-medium text-blue-800 mb-2">注意事项</h4>
+                        <ul class="space-y-2 text-blue-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right mt-1 mr-2"></i>
+                                <span>首次启动会自动创建数据库和初始化环境，可能需要几分钟时间</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right mt-1 mr-2"></i>
+                                <span>确保防火墙允许相关端口（80、8000等）的访问</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right mt-1 mr-2"></i>
+                                <span>生产环境部署时，请修改默认密码和敏感配置信息</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right mt-1 mr-2"></i>
+                                <span>定期备份数据库和重要配置文件，以防数据丢失</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-flask text-xl mr-3"></i>
+                        <span class="text-xl font-semibold">标本超时未检预警软件</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        为医疗机构检验科提供智能化标本管理与预警解决方案，提升检验效率，保障患者安全。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-envelope text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-phone text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#overview" class="text-gray-400 hover:text-white transition-colors">系统概述</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">功能特性</a></li>
+                        <li><a href="#demo" class="text-gray-400 hover:text-white transition-colors">交互式演示</a></li>
+                        <li><a href="#tech-stack" class="text-gray-400 hover:text-white transition-colors">技术栈</a></li>
+                        <li><a href="#installation" class="text-gray-400 hover:text-white transition-colors">部署指南</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">北京市海淀区中关村科技园区</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">support@samplealert.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">400-123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 标本超时未检预警软件 V1.0. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 标本添加模态框 -->
+    <div id="add-specimen-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+            <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full mx-auto">
+                <div class="flex justify-between items-center border-b border-gray-200 p-4">
+                    <h3 class="text-lg font-medium text-gray-900">添加新标本</h3>
+                    <button id="close-modal" class="text-gray-400 hover:text-gray-500">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <form id="specimen-form" class="space-y-4">
+                        <div>
+                            <label for="specimen-id" class="block text-sm font-medium text-gray-700 mb-1">标本编号</label>
+                            <input type="text" id="specimen-id" value="SP" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                        </div>
+                        <div>
+                            <label for="patient-name" class="block text-sm font-medium text-gray-700 mb-1">患者姓名</label>
+                            <input type="text" id="patient-name" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                        </div>
+                        <div>
+                            <label for="specimen-type" class="block text-sm font-medium text-gray-700 mb-1">标本类型</label>
+                            <select id="specimen-type" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                <option value="血液">血液</option>
+                                <option value="尿液">尿液</option>
+                                <option value="脑脊液">脑脊液</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="collect-time" class="block text-sm font-medium text-gray-700 mb-1">采集时间</label>
+                            <input type="datetime-local" id="collect-time" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                        </div>
+                        <div>
+                            <label for="collect-time" class="block text-sm font-medium text-gray-700 mb-1">采集时间</label>
+                            <input type="datetime-local" id="collect-time" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                        </div>
+                    </form>
+                </div>
+                <div class="flex justify-end space-x-2 p-4 border-t border-gray-200">
+                    <button id="cancel-add" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">取消</button>
+                    <button id="confirm-add" class="px-4 py-2 bg-primary border border-transparent rounded-md text-sm font-medium text-white hover:bg-primary/90">确认添加</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('bg-white/95');
+                navbar.classList.add('backdrop-blur-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.remove('backdrop-blur-sm');
+            }
+        });
+
+        // 移动端菜单
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 登录功能模拟
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // 简单的验证
+            if (username && password) {
+                // 更新显示的用户名
+                document.getElementById('current-user').textContent = username;
+                
+                // 隐藏登录表单，显示演示面板
+                this.parentElement.parentElement.parentElement.classList.add('hidden');
+                document.getElementById('demo-dashboard').classList.remove('hidden');
+                
+                // 初始化图表
+                initCharts();
+            }
+        });
+
+        // 登出功能 - 添加安全检查
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                document.getElementById('demo-dashboard').classList.add('hidden');
+                document.querySelector('#demo .max-w-md').classList.remove('hidden');
+            });
+        }
+
+        // 标本添加模态框 - 添加安全检查
+        const addSpecimenBtn = document.getElementById('add-specimen-btn');
+        if (addSpecimenBtn) {
+            addSpecimenBtn.addEventListener('click', function() {
+                const modal = document.getElementById('add-specimen-modal');
+                modal.classList.remove('hidden');
+                // 生成当前日期时间
+                const now = new Date();
+                const dateString = now.toISOString().slice(0, 16);
+                document.getElementById('collect-time').value = dateString;
+                // 生成标本编号
+                const timestamp = now.getTime();
+                document.getElementById('specimen-id').value = 'SP' + timestamp;
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('add-specimen-modal').classList.add('hidden');
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('cancel-add').addEventListener('click', closeModal);
+        
+        document.getElementById('confirm-add').addEventListener('click', function() {
+            // 模拟添加成功
+            alert('标本添加成功！');
+            closeModal();
+        });
+
+        // 其他功能按钮 - 添加安全检查
+        const configRuleBtn = document.getElementById('config-rule-btn');
+        if (configRuleBtn) {
+            configRuleBtn.addEventListener('click', function() {
+                alert('预警规则配置功能演示：\n\n1. 血液标本：常规30分钟，急查15分钟\n2. 尿液标本：常规60分钟，急查30分钟\n3. 脑脊液：常规45分钟，急查20分钟');
+            });
+        }
+
+        const generateReportBtn = document.getElementById('generate-report-btn');
+        if (generateReportBtn) {
+            generateReportBtn.addEventListener('click', function() {
+                alert('统计分析报告已生成，包含：\n\n1. 标本量趋势分析\n2. 超时率统计\n3. 检验效率分析\n4. 人员工作量统计');
+            });
+        }
+
+        // 初始化图表 - 添加安全检查
+        function initCharts() {
+            // 标本类型分布图表
+            const specimenTypeChart = document.getElementById('specimenTypeChart');
+            if (specimenTypeChart) {
+                const typeCtx = specimenTypeChart.getContext('2d');
+                new Chart(typeCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['血液', '尿液', '脑脊液', '其他'],
+                        datasets: [{
+                            data: [45, 30, 15, 10],
+                            backgroundColor: [
+                                '#3b82f6',
+                                '#10b981',
+                                '#f59e0b',
+                                '#6b7280'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 每日标本量趋势图表
+            const dailyTrendChart = document.getElementById('dailyTrendChart');
+            if (dailyTrendChart) {
+                const trendCtx = dailyTrendChart.getContext('2d');
+                new Chart(trendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+                        datasets: [{
+                            label: '标本量',
+                            data: [210, 235, 198, 245, 267, 150, 120],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
